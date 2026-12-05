@@ -1,0 +1,11 @@
+[Unit]
+Description=restic backup to RustFS (backup + forget --prune)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=ENV_FILE=/etc/restic-rustfs/restic.env
+ExecStart=/opt/restic-rustfs-backup/scripts/06-scheduled.sh
+Nice=10
+IOSchedulingClass=idle
